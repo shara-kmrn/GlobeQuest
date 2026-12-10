@@ -36,3 +36,13 @@
 - `npx.cmd expo export --platform ios --output-dir .expo/auth-phase-export` produced an iOS bundle. This was a bundling check.
 - A live DummyJSON smoke test returned HTTP 200 for public demo login, current-user lookup, and token refresh, HTTP 403 for an invalid refresh token, and HTTP 201 for simulated registration. The test printed status and non-secret fields only.
 - `git diff --check` passed.
+
+## Phase 03 — Country discovery and details
+
+- The prompt asked Codex to replace the Home placeholder with live country discovery and add an independent country details screen.
+- The requested REST Countries v3.1 list and LKA detail URLs returned HTTP 200 with a deprecation payload and no data. The official v5 equivalents are `GET /countries/v5` and `GET /countries/v5/codes.alpha_3/LKA` on `api.restcountries.com`. Full access requires an account key. Codex used [Countrydrop](https://plainworkdigital.com/d20261017a29/api-reference), a public third-party v3.1-compatible service, to keep the mobile integration keyless. Countrydrop serves the upstream snapshot last changed on 25 February 2026 and applies free-tier request limits.
+- Codex added a separate RTK Query API to the existing store. Country requests omit credentials. Runtime schemas normalize optional fields, deduplicate list records by `cca3`, and validate the returned detail code. Both queries retain unused results for five minutes.
+- Home uses a virtualized, alphabetized list with pull-to-refresh. Reusable country cards, flag fallbacks, and detail rows share the existing theme. A typed native stack under the Home tab passes only the country code to the details screen.
+- Live checks on Countrydrop returned HTTP 200 for the list and LKA details, and HTTP 404 for an unknown code. The app schemas accepted 250 unique list records and the Sri Lanka record with currency LKR and languages Sinhala and Tamil.
+- TypeScript, ESLint, all 20 Expo Doctor checks, and `git diff --check` passed. The Expo iOS bundle exported successfully to the ignored `.expo/country-phase-export` directory.
+- Student review, student corrections, and physical-device verification: Pending.

@@ -1,9 +1,9 @@
 import Feather from '@expo/vector-icons/Feather';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { HomeScreen } from '../features/countries/screens/HomeScreen';
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
 import { useTheme } from '../theme/ThemeProvider';
 import { touchTarget } from '../theme/tokens';
+import { HomeNavigator } from './HomeNavigator';
 import type { MainTabParamList } from './types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -22,7 +22,7 @@ export function MainNavigator() {
         <Feather name={route.name === 'Home' ? 'compass' : 'heart'} color={color} size={size} accessible={false} />
       ),
     })}>
-      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Home" component={HomeNavigator} />
       <Tab.Screen name="Favourites" component={FavouritesScreen} />
     </Tab.Navigator>
   );
