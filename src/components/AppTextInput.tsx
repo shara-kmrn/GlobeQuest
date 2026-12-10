@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import Feather from '@expo/vector-icons/Feather';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
@@ -7,13 +7,15 @@ import { AppText } from './AppText';
 import type { FeatherIconName } from './IconButton';
 
 export interface AppTextInputProps extends TextInputProps {
+  ref?: Ref<ComponentRef<typeof TextInput>>;
   label: string;
   error?: string;
   icon?: FeatherIconName;
+  trailingAction?: ReactNode;
 }
 
 export function AppTextInput({
-  label, error, icon, style, editable = true, onFocus, onBlur,
+  label, error, icon, trailingAction, style, editable = true, onFocus, onBlur,
   accessibilityLabel = label, accessibilityHint, accessibilityState, ...props
 }: AppTextInputProps) {
   const colors = useTheme();
@@ -37,6 +39,7 @@ export function AppTextInput({
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
           style={[styles.input, { color: colors.text }, style]}
         />
+        {trailingAction}
       </View>
       {error && <AppText variant="caption" tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText>}
     </View>
