@@ -1,8 +1,8 @@
 import Feather from '@expo/vector-icons/Feather';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
 import { useTheme } from '../theme/ThemeProvider';
 import { touchTarget } from '../theme/tokens';
+import { FavouritesNavigator } from './FavouritesNavigator';
 import { HomeNavigator } from './HomeNavigator';
 import type { MainTabParamList } from './types';
 
@@ -23,7 +23,7 @@ export function MainNavigator() {
       ),
     })}>
       <Tab.Screen name="Home" component={HomeNavigator} />
-      <Tab.Screen name="Favourites" component={FavouritesScreen} />
+      <Tab.Screen name="Favourites" component={FavouritesNavigator} />
     </Tab.Navigator>
   );
 }

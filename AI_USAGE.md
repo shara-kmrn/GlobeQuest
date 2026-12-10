@@ -46,3 +46,16 @@
 - Live checks on Countrydrop returned HTTP 200 for the list and LKA details, and HTTP 404 for an unknown code. The app schemas accepted 250 unique list records and the Sri Lanka record with currency LKR and languages Sinhala and Tamil.
 - TypeScript, ESLint, all 20 Expo Doctor checks, and `git diff --check` passed. The Expo iOS bundle exported successfully to the ignored `.expo/country-phase-export` directory.
 - Student review, student corrections, and physical-device verification: Pending.
+
+## Phase 04 — Persistent favourites
+
+- The prompt asked Codex to implement per-account saved destinations across Home, Country Details, and Favourites using Redux Toolkit and the installed AsyncStorage package.
+- The favourites slice indexes records by `cca3` and stores a small country summary with a save timestamp. Typed selectors drive every heart and the newest-first wishlist. Card navigation and the heart use separate touch targets.
+- The storage format is versioned and validated. Each account has its own `@globequest/favourites/v1/{userId}` key. Authentication continues to use SecureStore. The README documents the existing Countrydrop provider.
+- Login and session restoration start hydration. Buttons stay disabled while loading. The listener queues reads and writes by user ID, including pending saves across logout, and the reducer rejects stale session responses. Logout immediately clears the Redux list. Read and write failures have retry actions. Malformed data is retained in storage and reported as a load failure.
+- The Favourites tab has its own typed stack and uses the shared Country Details screen. It passes only `countryCode`, so Back returns to the originating list and Details can fetch independently.
+- A Node smoke check with mocked native storage exercised validation, hydration guards, add/remove idempotence, selectors, rapid toggles, logout, account isolation, fresh-store restoration, stale reads, and retries after read/write failures. Live HTTP checks confirmed two public DummyJSON accounts and the existing Countrydrop Sri Lanka lookup returned HTTP 200.
+- `npx.cmd tsc --noEmit`, `npx.cmd expo lint`, and `git diff --check` passed. Expo Doctor passed all 20 checks, and the iOS bundle exported to the ignored `.expo/favourites-phase-export` directory.
+- Jest is not configured. For the testing phase, cover the slice actions, duplicate prevention, storage keys and version validation, write ordering, stale hydration, and retry paths. Device tests should cover real AsyncStorage after a force-close and navigation from each tab.
+- Saved summaries work while the country service is unavailable once the authenticated app is accessible. Flags still depend on the image cache or network, and an interrupted or failed save may leave the last successfully written snapshot on disk.
+- Student review, student corrections, and physical-device verification: Pending.

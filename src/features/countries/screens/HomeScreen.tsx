@@ -14,6 +14,8 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { iconSize, radius, spacing } from '../../../theme/tokens';
 import { authApi, authErrorMessage } from '../../auth/authApi';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
+import { FavouritesStorageError } from '../../favourites/components/FavouritesStorageError';
 import { CountryCard } from '../components/CountryCard';
 import { countryErrorMessage, useGetCountriesQuery } from '../countriesApi';
 import type { CountrySummary } from '../countryTypes';
@@ -39,7 +41,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   }, [navigation]);
 
   const renderCountry: ListRenderItem<CountrySummary> = useCallback(({ item }) => (
-    <CountryCard country={item} onPress={openCountry} />
+    <CountryCard country={item} onPress={openCountry} trailingAction={<FavouriteButton country={item} />} />
   ), [openCountry]);
 
   async function refresh() {
@@ -113,6 +115,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           ) : undefined
         }
       />
+      <View style={styles.storageMessage}><FavouritesStorageError /></View>
     </SafeAreaView>
   );
 }
@@ -129,4 +132,5 @@ const styles = StyleSheet.create({
   logout: { alignSelf: 'flex-start' },
   section: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm },
   separator: { height: spacing.sm },
+  storageMessage: { width: '100%', maxWidth: 680, alignSelf: 'center', paddingHorizontal: spacing.lg },
 });

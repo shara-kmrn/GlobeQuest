@@ -1,4 +1,4 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RouteProp } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '../../../components/AppText';
 import { EmptyState } from '../../../components/EmptyState';
@@ -8,12 +8,14 @@ import { ScreenContainer } from '../../../components/ScreenContainer';
 import type { HomeStackParamList } from '../../../navigation/types';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { iconSize, radius, spacing } from '../../../theme/tokens';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
+import { FavouritesStorageError } from '../../favourites/components/FavouritesStorageError';
 import { CountryFlag } from '../components/CountryFlag';
 import { CountryInfoRow } from '../components/CountryInfoRow';
 import { countryErrorMessage, useGetCountryByCodeQuery } from '../countriesApi';
 import { formatCountryNumber } from '../countryUtils';
 
-export function CountryDetailsScreen({ route }: NativeStackScreenProps<HomeStackParamList, 'CountryDetails'>) {
+export function CountryDetailsScreen({ route }: { route: RouteProp<HomeStackParamList, 'CountryDetails'> }) {
   const colors = useTheme();
   const { currentData: country, isFetching, isError, error, refetch } = useGetCountryByCodeQuery(route.params.countryCode);
   const edges = ['left', 'right'] as const;
@@ -41,6 +43,8 @@ export function CountryDetailsScreen({ route }: NativeStackScreenProps<HomeStack
         <AppText variant="display" accessibilityRole="header">{country.name.common}</AppText>
         <AppText>{country.name.official ?? 'Official name unavailable'}</AppText>
       </View>
+      <FavouriteButton country={country} showLabel />
+      <FavouritesStorageError />
 
       {isFetching && <LoadingState label="Refreshing country details…" />}
       {isError && (

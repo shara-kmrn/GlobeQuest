@@ -7,9 +7,14 @@ export type AuthStackParamList = {
 
 export type MainTabParamList = {
   Home: NavigatorScreenParams<HomeStackParamList> | undefined;
-  Favourites: undefined;
+  Favourites: NavigatorScreenParams<FavouritesStackParamList> | undefined;
 };
 export type HomeStackParamList = {
   Discover: undefined;
   CountryDetails: { countryCode: string };
+};
+
+export type FavouritesStackParamList = {
+  SavedDestinations: undefined;
+  CountryDetails: HomeStackParamList['CountryDetails'];
 };
