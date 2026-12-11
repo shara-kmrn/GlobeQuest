@@ -74,3 +74,14 @@
 - After the interruption, Codex audited the existing implementation on `dev` and preserved the application source. The rerun of `npx.cmd tsc --noEmit`, `npx.cmd expo lint`, `npx.cmd --yes expo-doctor` (20 of 20 checks), and `git diff --check` passed. A fresh Node smoke check passed for search utilities and simulated debounce timers, including immediate clear, delay changes, and unmount cleanup.
 - Student review, corrections, and physical-device verification: Pending.
 - The iOS bundle export passed and wrote to the ignored `.expo/smart-search-phase-export` directory.
+
+## Phase 06 — Persistent Dark Mode
+
+- The prompt asked Codex to extend the existing light and dark themes with device-local persistence. ThemeProvider now owns mode and storage status. AsyncStorage stores only the validated mode under a versioned key, separate from favourites and SecureStore.
+- Theme and authentication restoration start in parallel. Normal routes wait for both to resolve. Missing or malformed values fall back to Light Mode, and the startup read schedules no default write. Saves are serialized. The GlobeQuest header reports failures and offers a retry.
+- React Navigation receives the active palette through the existing container. Expo StatusBar follows the mode, and shared text inputs request the matching iOS keyboard appearance. Codex audited authentication, Home and Smart Search, Country Details, Favourites, navigation, and shared component colour usage. Existing tokens cover their shared colour roles.
+- A force-close before the final write may restore the last successful save. Native launch appearance is outside this JavaScript startup gate.
+- Jest is not configured. Future tests should cover mounted startup gating, failure recovery, rapid toggle sequences, and a real restart with AsyncStorage.
+- TypeScript, Expo lint, and all 20 Expo Doctor checks passed. The iOS bundle exported to the ignored `.expo/theme-phase-export` directory.
+- `git diff --check` passed. A Node smoke check with mocked AsyncStorage passed for invalid and missing values, no default write on load, ordered rapid saves, and recovery after read and write failures.
+- Student review, student corrections, and physical-device testing: Pending.

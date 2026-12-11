@@ -33,6 +33,16 @@ The result count reflects the applied filters. The **Clear search** icon clears 
 
 Phase 05 verification passed for TypeScript, Expo lint, Expo Doctor (20 of 20 checks), `git diff --check`, and local search and simulated-timer smoke checks. The Expo Go walkthrough is pending.
 
+## Persistent Dark Mode
+
+Use the moon or sun in the GlobeQuest header on Home, Login, or Registration. The existing ThemeProvider owns the active mode and applies the centralized light or dark tokens to screens and shared controls. React Navigation receives the same palette. Expo StatusBar follows the active mode, and shared text inputs request the matching iOS keyboard appearance.
+
+AsyncStorage saves only `light` or `dark` under `@globequest/theme/v1`. The preference belongs to the app on this device and carries across accounts. At startup, the app shows a loading screen while the theme and authentication session restore in parallel. Missing or invalid preferences fall back to Light Mode. Read and write failures offer a retry in the GlobeQuest header. A failed save keeps the selected mode active in memory.
+
+To demonstrate persistence, select Dark Mode, give the save time to finish, fully close the app, and reopen it in Expo Go. Verify the restored mode on Home, Details, Favourites, Login, and Registration. Switch to Light Mode and repeat. Try rapid toggles, leaving Dark Mode selected on the final tap, then reopen again. Toggle while a search and region are active and check that both remain selected. Log out and sign into another account to verify the device theme carries across while favourites remain account-specific.
+
+A force-close during a pending save may restore the last successfully saved preference. The native launch screen and system-owned appearance can differ from the in-app theme.
+
 ## Key decisions
 
 Pending student review and completion.

@@ -1,7 +1,7 @@
 import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import Feather from '@expo/vector-icons/Feather';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { useTheme } from '../theme/ThemeProvider';
+import { useTheme, useThemeMode } from '../theme/ThemeProvider';
 import { iconSize, radius, spacing, touchTarget, typography } from '../theme/tokens';
 import { AppText } from './AppText';
 import type { FeatherIconName } from './IconButton';
@@ -19,6 +19,7 @@ export function AppTextInput({
   accessibilityLabel = label, accessibilityHint, accessibilityState, ...props
 }: AppTextInputProps) {
   const colors = useTheme();
+  const { mode } = useThemeMode();
   const [focused, setFocused] = useState(false);
   const borderColor = error ? colors.error : focused ? colors.primary : colors.controlBorder;
 
@@ -28,6 +29,7 @@ export function AppTextInput({
       <View style={[styles.control, !editable && styles.disabled, { borderColor, backgroundColor: colors.surface }]}>
         {icon && <Feather name={icon} size={iconSize.small} color={colors.muted} accessible={false} />}
         <TextInput
+          keyboardAppearance={mode}
           {...props}
           editable={editable}
           accessibilityLabel={accessibilityLabel}
