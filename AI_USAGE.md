@@ -94,3 +94,22 @@
 - The debounce assertion now checks cancellation of its own timer. Two test stores disable Redux frame batching because a renderer callback could outlive the test environment. These changes apply to the tests only.
 - Jest coverage ran 9 suites and 37 tests successfully, with 0 failures or skips. Coverage across `src/` was 40.26% statements, 22.22% branches, 42.46% functions, and 41.92% lines. TypeScript, Expo lint, Expo Doctor (20/20), `git diff --check`, and the iOS export passed.
 - Student review, student corrections, and physical-device testing remain pending. The student can run the authentication and country discovery flows in Expo Go and compare device behaviour with the mocked session, keyboard, and storage tests.
+
+## Phase 08 — Documentation and submission preparation
+
+- OpenAI Codex audited the local `dev` branch, the feature commits, the source and dependency configuration, and the tracked assets. An anonymous GitHub API check confirmed the configured repository is public and that its published `dev` matched the starting local commit. GitHub defaults to `main`.
+- Codex wrote and checked the technical README, the [requirements and manual testing checklist](docs/submission-checklist.md), the [screenshot capture guide](docs/screenshots/README.md), and the [student-narrated demo plan](docs/demo-video-plan.md). The existing phase records are retained. This phase changed documentation only.
+- Fresh verification passed 9 Jest suites and 37 tests with 0 failures or skips. Coverage was 40.26% statements, 22.22% branches, 42.46% functions, and 41.92% lines. TypeScript, ESLint, Expo Doctor (20/20), and the iOS JavaScript export passed. Tests mocked storage and API requests, and the export did not exercise a physical device.
+- No actual screenshots or student-performed correction were found in the supplied project records. The repository contains app and splash artwork. Student-authored decisions, screenshots, iPhone testing, and the actual video remain pending.
+- The [student correction opportunities](docs/submission-checklist.md#student-correction-opportunities) are suggestions based on current source. Codex left both changes for the student to consider and make personally.
+
+### Student correction — pending student completion
+
+| Field | Student entry |
+| --- | --- |
+| File | |
+| Original AI-generated behaviour | |
+| Change personally made by the student | |
+| Reason for the change | |
+| Verification performed | |
+| Actual result | |
