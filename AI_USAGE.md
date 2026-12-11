@@ -85,3 +85,12 @@
 - TypeScript, Expo lint, and all 20 Expo Doctor checks passed. The iOS bundle exported to the ignored `.expo/theme-phase-export` directory.
 - `git diff --check` passed. A Node smoke check with mocked AsyncStorage passed for invalid and missing values, no default write on load, ordered rapid saves, and recovery after read and write failures.
 - Student review, student corrections, and physical-device testing: Pending.
+
+## Phase 07 — Jest testing and code quality
+
+- The prompt asked Codex to add deterministic regression tests for the existing Expo SDK 58 application. The suite uses Jest, the `jest-expo` preset, React Native Testing Library, its compatible renderer, and Jest TypeScript types. The Expo preset handles React Native and TypeScript transforms, with an additional allowlist for the Redux dependencies that can resolve to ESM.
+- Tests exercise authentication validation and SecureStore boundaries, country normalization, Smart Search and debounce, favourites reducers and per-account persistence, theme persistence, and shared UI controls. AsyncStorage uses its supplied Jest mock. SecureStore and Feather rendering are mocked at their boundaries. The fetch mock rejects unexpected requests and supplies synthetic responses for authentication tests.
+- The interrupted work left test packages in runtime dependencies and the documented commands without scripts. Codex moved the packages to development dependencies, synchronized the lockfile, added the scripts, and scoped Jest globals to test linting. Jest 30.5.2 matches the Expo SDK recommendation. The remaining direct test dependencies are jest-expo 58.0.16, React Native Testing Library 14.1.1, test-renderer 1.3.0, and @types/jest 30.0.0.
+- The debounce assertion now checks cancellation of its own timer. Two test stores disable Redux frame batching because a renderer callback could outlive the test environment. These changes apply to the tests only.
+- Jest coverage ran 9 suites and 37 tests successfully, with 0 failures or skips. Coverage across `src/` was 40.26% statements, 22.22% branches, 42.46% functions, and 41.92% lines. TypeScript, Expo lint, Expo Doctor (20/20), `git diff --check`, and the iOS export passed.
+- Student review, student corrections, and physical-device testing remain pending. The student can run the authentication and country discovery flows in Expo Go and compare device behaviour with the mocked session, keyboard, and storage tests.

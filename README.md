@@ -43,6 +43,28 @@ To demonstrate persistence, select Dark Mode, give the save time to finish, full
 
 A force-close during a pending save may restore the last successfully saved preference. The native launch screen and system-owned appearance can differ from the in-app theme.
 
+## Testing and Code Quality
+
+Jest uses Expo’s `jest-expo` preset for TypeScript and React Native transforms. React Native Testing Library renders the debounce hook, theme provider, and shared controls. Test files are grouped under `__tests__/` by auth, countries, search, favourites, theme, and components. Typed fixtures live in `__tests__/fixtures/`.
+
+Run from PowerShell:
+
+```powershell
+npm.cmd test -- --watch=false
+npm.cmd run test:watch
+npm.cmd run test:ci
+npm.cmd run test:coverage
+npm.cmd run typecheck
+npm.cmd run lint
+npx.cmd --yes expo-doctor
+```
+
+The test setup uses the AsyncStorage library mock and mocks SecureStore methods and Feather icon rendering. The default fetch mock rejects unexpected requests, and authentication tests provide explicit fixture responses. Tests use synthetic data and run without Expo Go, device storage, or live APIs. Coverage HTML and LCOV are generated under `coverage/`, which Git ignores.
+
+The suite covers validation, secure session handling, country normalization, search and debounce, favourites state and storage, theme persistence, and accessible UI interactions. Device testing is still needed for the full navigation flow, native appearance and keyboard behaviour, and persistence across actual process restarts.
+
+Phase 07 verification passed all 37 tests across 9 suites, with 0 failures and 0 skips. Coverage across `src/` was 40.26% statements, 22.22% branches, 42.46% functions, and 41.92% lines. TypeScript, Expo lint, all 20 Expo Doctor checks, and an iOS bundle export passed.
+
 ## Key decisions
 
 Pending student review and completion.
