@@ -23,7 +23,7 @@ npm ci
 npx expo start
 ```
 
-Keep the computer and iPhone on the same Wi-Fi network. Scan the Metro QR code with the iPhone Camera and open it in Expo Go. The local LAN workflow uses no Expo account login. If PowerShell blocks `npm.ps1` or `npx.ps1`, use `npm.cmd ci` and `npx.cmd expo start`. If the phone cannot connect, verify the network and allow Metro through the Windows firewall on the private network. For stale bundles, restart with `npx.cmd expo start --clear`. [Expo device setup](https://docs.expo.dev/get-started/start-developing/)
+Keep the computer and iPhone on the same Wi-Fi network. Scan the Metro QR code with the iPhone Camera and open it in Expo Go. If Expo CLI or Expo Go requests sign-in, sign in with the same Expo account on both devices. If PowerShell blocks `npm.ps1` or `npx.ps1`, use `npm.cmd ci` and `npx.cmd expo start`. If the phone cannot connect, verify the network and allow Metro through the Windows firewall on the private network. For stale bundles, restart with `npx.cmd expo start --clear`. [Expo device setup](https://docs.expo.dev/get-started/start-developing/)
 
 ### Public demo account
 
@@ -103,7 +103,7 @@ docs/                submission, screenshots, and video preparation
 
 ### Authentication and security
 
-React Hook Form and Zod validate login and registration inputs. SecureStore holds the access and refresh tokens. On startup, the app calls `/auth/me` with a saved access token, refreshes it if rejected, and clears invalid credentials when refresh is rejected. Temporary failures offer a retry. Logout removes tokens and clears the authenticated user and auth API cache. AsyncStorage holds favourites and the theme preference because those values do not require encrypted credential storage. [Auth schemas](src/features/auth/authSchemas.ts) · [Secure storage](src/services/secureStorage.ts) · [Redux store](src/store/store.ts)
+React Hook Form and Zod validate login and registration inputs, including rejection of whitespace-only passwords without altering valid password values. SecureStore holds the access and refresh tokens. On startup, the app calls `/auth/me` with a saved access token, refreshes it if rejected, and clears invalid credentials when refresh is rejected. Temporary failures offer a retry. Logout removes tokens and clears the authenticated user and auth API cache. AsyncStorage holds favourites and the theme preference because those values do not require encrypted credential storage. [Auth schemas](src/features/auth/authSchemas.ts) · [Secure storage](src/services/secureStorage.ts) · [Redux store](src/store/store.ts)
 
 ### Favourites persistence
 
@@ -146,14 +146,14 @@ Use `npm.cmd run test:watch` while editing or `npm.cmd run test:ci` for a single
 
 | Test area | Tests |
 | --- | ---: |
-| Authentication and SecureStore | 7 |
+| Authentication and SecureStore | 9 |
 | Country normalization | 2 |
 | Search and debounce | 11 |
 | Favourites and persistence | 8 |
 | Theme restoration and persistence | 6 |
 | Shared UI | 3 |
 
-Phase 08 verification passed **9 suites and 37 tests**, with **0 failures and 0 skips**. Coverage across `src/` was **40.26% statements, 22.22% branches, 42.46% functions, and 41.92% lines**. TypeScript, ESLint, all 20 Expo Doctor checks, and the iOS JavaScript bundle export passed. These results cover mocked application tests and SDK compatibility. The Expo Go walkthrough is pending.
+After the password validation correction, verification passed **9 suites and 39 tests**, with **0 failures and 0 skips**. Coverage across `src/` was **40.43% statements, 22.82% branches, 42.98% functions, and 42.13% lines**. TypeScript, ESLint and `git diff --check` passed. The earlier Phase 08 verification also passed all 20 Expo Doctor checks and the iOS JavaScript bundle export. These automated checks do not replace physical-device testing. The Expo Go walkthrough is pending.
 
 ## Screenshots
 
@@ -175,4 +175,4 @@ Registration is simulated. Remote country data depends on provider availability 
 
 ## AI usage and submission
 
-See the [AI usage record](AI_USAGE.md), [submission checklist](docs/submission-checklist.md), and [demo video plan](docs/demo-video-plan.md). Student decisions, a documented student correction, screenshots, device testing, and the narrated recording are pending.
+See the [AI usage record](AI_USAGE.md), [submission checklist](docs/submission-checklist.md), and [demo video plan](docs/demo-video-plan.md). The password validation correction and two regression tests have been implemented and verified with AI assistance; see the AI usage record. Student-authored decisions, screenshots, device testing, and the narrated recording are pending.

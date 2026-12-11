@@ -32,3 +32,34 @@ test('registration points a mismatched password at the confirmation field', () =
   const result = registerSchema.safeParse({ ...registration, confirmPassword: 'different-fixture' });
   expect(result.error?.issues).toEqual([expect.objectContaining({ path: ['confirmPassword'] })]);
 });
+
+test('login rejects a whitespace-only password', () => {
+  const result = loginSchema.safeParse({
+    username: 'emilys',
+    password: '        ',
+  });
+
+  expect(result.success).toBe(false);
+  expect(result.error?.issues).toHaveLength(1);
+  expect(result.error?.issues[0]?.path).toEqual(['password']);
+  expect(result.error?.issues[0]?.message).toBe(
+    'Password cannot contain only spaces.'
+  );
+});
+
+test('registration rejects a whitespace-only password', () => {
+  const result = registerSchema.safeParse({
+    fullName: 'Test User',
+    username: 'testuser',
+    email: 'test@example.com',
+    password: '        ',
+    confirmPassword: '        ',
+  });
+
+  expect(result.success).toBe(false);
+  expect(result.error?.issues).toHaveLength(1);
+  expect(result.error?.issues[0]?.path).toEqual(['password']);
+  expect(result.error?.issues[0]?.message).toBe(
+    'Password cannot contain only spaces.'
+  );
+});
