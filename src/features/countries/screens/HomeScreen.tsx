@@ -1,6 +1,6 @@
 import Feather from '@expo/vector-icons/Feather';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View, type ListRenderItem } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton } from '../../../components/AppButton';
@@ -16,11 +16,19 @@ import { iconSize, radius, spacing } from '../../../theme/tokens';
 import { authApi, authErrorMessage } from '../../auth/authApi';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { FavouritesStorageError } from '../../favourites/components/FavouritesStorageError';
+import { CountrySearchBar } from '../../search/components/CountrySearchBar';
+import { RegionFilterChips } from '../../search/components/RegionFilterChips';
+import { SearchEmptyState } from '../../search/components/SearchEmptyState';
+import type { RegionFilter } from '../../search/searchTypes';
+import { availableRegions, filterCountries, normalizeSearch } from '../../search/searchUtils';
+import { useDebounce } from '../../search/useDebounce';
 import { CountryCard } from '../components/CountryCard';
 import { countryErrorMessage, useGetCountriesQuery } from '../countriesApi';
 import type { CountrySummary } from '../countryTypes';
 
 const countryKey = (country: CountrySummary) => country.cca3;
+const emptyCountries: readonly CountrySummary[] = [];
+const searchDelayMs = 500;
 
 function CountrySeparator() {
   return <View style={styles.separator} />;
@@ -34,7 +42,29 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const signingOut = useRef(false);
   const { data, error, isError, isFetching, refetch } = useGetCountriesQuery();
   const [refreshing, setRefreshing] = useState(false);
-  const countries = useMemo(() => data?.slice().sort((a, b) => a.name.common.localeCompare(b.name.common)) ?? [], [data]);
+  const [searchInput, setSearchInput] = useState('');
+  const [region, setRegion] = useState<RegionFilter>('All');
+  const [debouncedInput, applySearchImmediately] = useDebounce(searchInput, searchDelayMs);
+  const query = normalizeSearch(debouncedInput);
+  const pendingSearch = normalizeSearch(searchInput) !== query;
+  const hasFilters = query !== '' || region !== 'All';
+  const countries = useMemo(
+    () => data?.slice().sort((a, b) => a.name.common.localeCompare(b.name.common)) ?? emptyCountries,
+    [data],
+  );
+  const regions = useMemo(() => availableRegions(countries), [countries]);
+  const matches = useMemo(() => filterCountries(countries, query, region), [countries, query, region]);
+  const showSearchEmpty = countries.length > 0 && hasFilters && !pendingSearch && matches.length === 0;
+  const countryCount = `${matches.length} ${matches.length === 1 ? 'country' : 'countries'}`;
+  const listRef = useRef<FlatList<CountrySummary>>(null);
+  const scrollOffset = useRef(0);
+  const controlsOffset = useRef(0);
+
+  useEffect(() => {
+    if (scrollOffset.current > controlsOffset.current && listRef.current) {
+      listRef.current.scrollToOffset({ offset: controlsOffset.current, animated: false });
+    }
+  }, [query, region]);
 
   const openCountry = useCallback((countryCode: string) => {
     navigation.navigate('CountryDetails', { countryCode });
@@ -43,6 +73,20 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   const renderCountry: ListRenderItem<CountrySummary> = useCallback(({ item }) => (
     <CountryCard country={item} onPress={openCountry} trailingAction={<FavouriteButton country={item} />} />
   ), [openCountry]);
+
+  function updateSearch(value: string) {
+    setSearchInput(value);
+    if (!normalizeSearch(value)) applySearchImmediately('');
+  }
+
+  function clearSearch() {
+    updateSearch('');
+  }
+
+  function clearFilters() {
+    clearSearch();
+    setRegion('All');
+  }
 
   async function refresh() {
     setRefreshing(true);
@@ -67,11 +111,17 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <FlatList
-        data={countries}
+        ref={listRef}
+        data={matches}
         renderItem={renderCountry}
         keyExtractor={countryKey}
         ItemSeparatorComponent={CountrySeparator}
         contentContainerStyle={styles.content}
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        onScroll={({ nativeEvent }) => { scrollOffset.current = nativeEvent.contentOffset.y; }}
+        scrollEventThrottle={32}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.primary} colors={[colors.primary]} />
         }
@@ -93,10 +143,26 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
             <View style={styles.logout}>
               <AppButton label="Log out" variant="secondary" loading={loggingOut} onPress={signOut} />
             </View>
-            <View style={styles.section}>
-              <AppText variant="title" accessibilityRole="header">Explore Countries</AppText>
-              {data !== undefined && (
-                <AppText variant="caption">{countries.length} {countries.length === 1 ? 'country' : 'countries'}</AppText>
+            <View
+              style={styles.search}
+              onLayout={({ nativeEvent }) => { controlsOffset.current = nativeEvent.layout.y + spacing.lg; }}
+            >
+              <CountrySearchBar value={searchInput} onChangeText={updateSearch} onClear={clearSearch} />
+              <RegionFilterChips options={regions} selected={region} onSelect={setRegion} />
+              <View style={styles.section}>
+                <AppText variant="title" accessibilityRole="header">
+                  {query ? 'Search Results' : hasFilters ? 'Filtered Countries' : 'Explore Countries'}
+                </AppText>
+                {data !== undefined && (
+                  <AppText variant="caption" accessibilityLiveRegion="polite">
+                    {pendingSearch ? 'Updating results…' : hasFilters ? `${countryCount} found` : countryCount}
+                  </AppText>
+                )}
+              </View>
+              {hasFilters && !showSearchEmpty && (
+                <View style={styles.reset}>
+                  <AppButton label="Clear Filters" variant="secondary" onPress={clearFilters} />
+                </View>
               )}
             </View>
             {isFetching && data !== undefined && !refreshing && <LoadingState label="Updating countries…" />}
@@ -110,8 +176,10 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
           </View>
         }
         ListEmptyComponent={
-          isFetching && data === undefined ? <LoadingState label="Loading countries…" /> : !isError && data !== undefined ? (
-            <EmptyState icon="globe" title="No countries found" message="Pull down to refresh the list." />
+          isFetching && data === undefined ? <LoadingState label="Loading countries…" /> : showSearchEmpty ? (
+            <SearchEmptyState onClearFilters={clearFilters} />
+          ) : !isError && data !== undefined && countries.length === 0 ? (
+            <EmptyState icon="globe" title="No country data available" message="Pull down to refresh the list." />
           ) : undefined
         }
       />
@@ -130,6 +198,8 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xs,
   },
   logout: { alignSelf: 'flex-start' },
+  search: { gap: spacing.lg },
+  reset: { alignSelf: 'flex-start' },
   section: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm },
   separator: { height: spacing.sm },
   storageMessage: { width: '100%', maxWidth: 680, alignSelf: 'center', paddingHorizontal: spacing.lg },

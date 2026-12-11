@@ -59,3 +59,18 @@
 - Jest is not configured. For the testing phase, cover the slice actions, duplicate prevention, storage keys and version validation, write ordering, stale hydration, and retry paths. Device tests should cover real AsyncStorage after a force-close and navigation from each tab.
 - Saved summaries work while the country service is unavailable once the authenticated app is accessible. Flags still depend on the image cache or network, and an interrupted or failed save may leave the last successfully written snapshot on disk.
 - Student review, student corrections, and physical-device verification: Pending.
+
+## Phase 05 — Smart Search
+
+- The prompt asked Codex to implement the assigned Smart Search twist on Home, including a debounce, region chips, and a no-results state.
+- The reusable `useDebounce` hook maintains an applied value and cancels its timer when its input or delay changes or when it unmounts. Home applies typed queries after 500 ms and uses the hook's immediate update to cancel pending searches on clear.
+- Pure utilities normalize case, whitespace, and common accent marks, then partially match the common name, official name when available, and every listed capital. Text and region restrictions are combined using AND logic. Region chips use the supported regions found in the normalized list. All includes records with missing or unexpected regions.
+- Home memoizes the alphabetized RTK Query dataset independently of the search. Filtering depends on that dataset, the applied query, and the selected region. The existing argument-free country-list query handles initial loading, pull-to-refresh, and retry. Search and chip handlers only update local UI state.
+- The search field, region chips, counts, clear actions, and no-results state reuse the app theme and shared components. Home retains local filters while its navigation screen stays mounted. Search covers fields in the country-list response, and the feature does not query each country's details.
+- A live Countrydrop check returned HTTP 200 with 250 records, official names on all 250, and the six expected region labels.
+- Local smoke checks passed for partial, case-insensitive, whitespace-normalized, and accent-insensitive matching, multiple capitals, regions, missing fields, and frozen input. A simulated hook with fake timers checked the 500 ms delay, latest value, immediate clear, delay changes, and unmount cleanup.
+- An instrumented RTK Query smoke check with mocked fetch recorded one request on initial load, zero additional requests during local filtering and clear, and one for an explicit refresh. Live DummyJSON demo login and current-user lookup both returned HTTP 200.
+- Jest is not configured. The dedicated testing phase can port the utility and timer cases into Jest and exercise the search input, empty-state reset, and navigation in a mounted screen.
+- After the interruption, Codex audited the existing implementation on `dev` and preserved the application source. The rerun of `npx.cmd tsc --noEmit`, `npx.cmd expo lint`, `npx.cmd --yes expo-doctor` (20 of 20 checks), and `git diff --check` passed. A fresh Node smoke check passed for search utilities and simulated debounce timers, including immediate clear, delay changes, and unmount cleanup.
+- Student review, corrections, and physical-device verification: Pending.
+- The iOS bundle export passed and wrote to the ignored `.expo/smart-search-phase-export` directory.

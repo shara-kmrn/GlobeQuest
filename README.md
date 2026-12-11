@@ -15,3 +15,24 @@ GlobeQuest uses [Countrydrop](https://plainworkdigital.com/d20261017a29/api-refe
 ## Favourites
 
 Use the heart on a Home card or on Country Details. The Favourites tab stores country summaries on this device for the signed-in account. The tab works from those summaries when the country service is unavailable, provided the authenticated app is already accessible. Opening Country Details requires its own country query.
+
+## Smart Search
+
+The assigned twist combines debounced search, region filter chips, and a clear no-results state. Home matches partial text against common names, official names when present, and every listed capital. Matching ignores case, extra whitespace, and common accent marks.
+
+The input displays each edit immediately. The reusable `useDebounce` hook replaces its pending timer on each edit and applies the latest query after 500 ms. Home memoizes the filtered list using the alphabetized RTK Query dataset, the applied query, and the selected region. A region change applies immediately to the current query. When both filters are active, a country must satisfy both.
+
+The result count reflects the applied filters. The **Clear search** icon clears the query immediately and keeps the selected region. **Clear Filters** also selects **All**. If a loaded country list has no matches, the empty state offers the same reset. All search and region filtering runs locally, so typing, changing chips, and clearing filters consume zero additional Countrydrop requests.
+
+### Try it in Expo Go
+
+1. Sign in and type `Tokyo` quickly. Wait 500 ms after the last edit and confirm Japan appears. Repeat with `FRENCH REPUBLIC` and `  sri   lanka  `.
+2. Search `Japan` with **Asia** selected, then select **Europe** to see the no-results state. Tap **Clear Filters** and verify the full list returns with **All** selected.
+3. Select **Europe**, type a query, and tap the clear icon before the debounce completes. The European list should return immediately and stay visible.
+4. Save a filtered country, open its details, go back, and switch to Favourites and back. Verify the heart and Home filters remain correct. Repeat in dark mode.
+
+Phase 05 verification passed for TypeScript, Expo lint, Expo Doctor (20 of 20 checks), `git diff --check`, and local search and simulated-timer smoke checks. The Expo Go walkthrough is pending.
+
+## Key decisions
+
+Pending student review and completion.
