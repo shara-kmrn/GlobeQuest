@@ -167,7 +167,17 @@ Actual Expo Go captures are pending. See the [capture and transfer guide](docs/s
 
 ## Key decisions
 
-Pending student completion. Write at least three decisions in your own words after reviewing the [questions and code references](docs/submission-checklist.md#key-decisions-review).
+### 1. State Management with Redux Toolkit and RTK Query
+
+I chose Redux Toolkit because I needed to share authentication and favourites data between different screens. I used RTK Query to handle API requests, caching, loading states, and errors. This helped reduce repeated code and made state management easier.
+
+### 2. Feature-Based Folder Structure
+
+I separated the application into features such as authentication, countries, favourites, and search. I chose this structure because it makes the code more organized and easier to understand, maintain, and test. Reusable components and theme settings are stored separately to avoid code duplication.
+
+### 3. Debounced Smart Search
+
+I implemented a 500 ms debounce to prevent filtering the country list every time the user types a character. Instead of sending new API requests, the application filters the cached country data using the search text and selected region. I chose this approach to reduce unnecessary operations and improve the user experience..
 
 ## Known limitations
 
