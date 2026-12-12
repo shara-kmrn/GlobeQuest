@@ -15,7 +15,7 @@ The marks below are the rubric weights. Automated checks and source inspection c
 | Smart Search twist (10) | [Home](../src/features/countries/screens/HomeScreen.tsx), [debounce](../src/features/search/useDebounce.ts), [filters](../src/features/search/searchUtils.ts) | Search, fake timer and chip tests; code inspection confirms cached local filtering | Automated verification passed | Demonstrate delay, combined filters, reset, and no-results |
 | UI, UX and responsiveness (10) | [Shared UI](../src/components), [tokens](../src/theme/tokens.ts) | Button, input and selected-chip tests; 44 pt / 48 dp tokens inspected | Manual verification pending | Check keyboard, touch targets, text at larger sizes, status bar, and both palettes |
 | Code quality and best practices (15) | [TypeScript config](../tsconfig.json), [ESLint config](../eslint.config.js), [Jest config](../jest.config.js), [tests](../__tests__) | Current counts and tooling results in the [README](../README.md#testing-and-code-quality) | Automated verification passed | Retain clean checks after the student correction |
-| Git history, README and Key decisions (5) | Feature commits through `e346902`, [README](../README.md), [AI usage](../AI_USAGE.md) | Local `dev` history and configured GitHub remote inspected | Student input pending | Write three decisions, document a real correction, add captures, and confirm public access to the submitted branch |
+| Git history, README and Key decisions (5) | Feature commits through `e346902`, [README](../README.md), [AI usage](../AI_USAGE.md) | Local `dev` history and configured GitHub remote inspected. Nine iPhone captures linked in the [README gallery](../README.md#screenshots). | Screenshots documented | Confirm public access to the submitted branch |
 | Demo video (5) | [Timed storyboard](demo-video-plan.md) | Recording plan prepared | Missing | Record and narrate the actual demo, then check runtime is under three minutes |
 | Persistent Dark Mode (up to +5) | [Provider](../src/theme/ThemeProvider.tsx), [storage](../src/theme/themeStorage.ts), [root](../src/navigation/RootNavigator.tsx) | Theme hydration, fallback and save/retry tests | Automated verification passed | Verify dark and light restarts in Expo Go |
 | Android release APK (optional) | No release APK in repository | iOS JavaScript bundle check only | Not applicable to required deliverables | Build and verify an APK only if submitting one |
@@ -87,7 +87,8 @@ These are review options. The student should inspect the behaviour, decide wheth
 
 An anonymous GitHub API check confirmed that the repository is public and that remote `dev` matched local commit `e346902` at the start of Phase 08. GitHub defaults to `main`, so verify the exact branch in the final submission link. Phase 08 documentation is local until it is committed and published. The tracked-file audit found app icons and splash artwork, with no screen captures, tracked generated output, common credential-pattern matches, or files larger than 1 MB. The pattern scan was limited to current tracked files.
 
-- [ ] Complete the [actual screenshot captures](screenshots/README.md) and add image references.
+- [x] Add the nine available [iPhone captures](screenshots/README.md) to the README.
+- [ ] Optional. Capture dark-mode Home as a standalone image. Dark mode is already shown in Favourites and Empty Search Results.
 - [ ] Write at least three Key decisions in the main README.
 - [ ] Personally make and document an actual AI-output correction, including its reason and verification.
 - [ ] Complete the iPhone checklist and record the [student-narrated video](demo-video-plan.md).

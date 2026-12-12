@@ -165,13 +165,50 @@ In the Phase 09 follow-up, the standard Jest and coverage commands both passed a
 
 ## Screenshots
 
-Actual Expo Go captures are pending. See the [capture and transfer guide](docs/screenshots/README.md).
+GlobeTrail running on an iPhone in Expo Go. See the [screenshot inventory](docs/screenshots/README.md) for the original captures.
 
-- [ ] Login — `login.png`
-- [ ] Home — `home.png`
-- [ ] Country Details — `country-details.png`
-- [ ] Favourites — `favourites.png`
-- [ ] Smart Search — `smart-search.png`
+### Authentication
+
+| Login | Registration |
+| --- | --- |
+| <img src="docs/screenshots/login.jpeg" alt="GlobeTrail sign-in screen with empty fields" width="260"> | <img src="docs/screenshots/registration.jpeg" alt="GlobeTrail registration form with empty fields" width="260"> |
+| Sign in with a username and password or fill the demo credentials. | The simulated registration form collects sample account details. |
+
+### Country Discovery
+
+| Home | Country list |
+| --- | --- |
+| <img src="docs/screenshots/home.jpeg" alt="GlobeTrail Home with search, region filters, and a count of 250 countries" width="260"> | <img src="docs/screenshots/home%201.jpeg" alt="Scrolled country list with flags and favourites controls" width="260"> |
+| Home shows search, region chips, and the total country count. | Country cards show flags, capitals, regions, populations, and a save control. |
+
+### Country Details
+
+| Country overview | More details |
+| --- | --- |
+| <img src="docs/screenshots/country%20details.jpeg" alt="Australia country details with its flag and Add to Favourites button" width="260"> | <img src="docs/screenshots/country%20details1.jpeg" alt="Additional facts about Australia on the scrolled details screen" width="260"> |
+| Australia's overview shows its flag, official name, and Add to Favourites button. | Scrolling reveals population, area, currency, language, and time zones. |
+
+### Persistent Favourites
+
+<img src="docs/screenshots/favourites.jpeg" alt="My Favourites in dark mode showing five saved destinations" width="260">
+
+My Favourites shows five saved destinations for the signed-in account, with a heart control beside each entry.
+
+### Smart Search and Region Filtering
+
+<img src="docs/screenshots/smart%20search1.jpeg" alt="Tokyo search with Asia selected returning Japan" width="260">
+
+Searching for `tokyo` with Asia selected returns Japan and shows a result count of one.
+
+### Empty Search Results
+
+<img src="docs/screenshots/smart%20search.jpeg" alt="Tokyo search with Europe selected showing no countries found" width="260">
+
+The same search with Europe selected returns zero matches and offers **Clear Filters**.
+
+### Dark Mode
+
+The [Favourites capture](docs/screenshots/favourites.jpeg) shows the dark palette on saved country cards. The [empty search capture](docs/screenshots/smart%20search.jpeg) shows it on the search field, selected region chip, and result message.
 
 ## Key decisions
 
@@ -193,4 +230,4 @@ Registration is simulated. Remote country data depends on provider availability 
 
 ## AI usage and submission
 
-See the [AI usage record](AI_USAGE.md), [submission checklist](docs/submission-checklist.md), and [demo video plan](docs/demo-video-plan.md). The password validation correction and two regression tests have been implemented and verified with AI assistance; see the AI usage record. Student-authored decisions, screenshots, device testing, and the narrated recording are pending.
+See the [AI usage record](AI_USAGE.md), [submission checklist](docs/submission-checklist.md), and [demo video plan](docs/demo-video-plan.md). The password validation correction and two regression tests have been implemented and verified with AI assistance; see the AI usage record. The iPhone screenshots are included above. The manual device checklist and narrated recording remain pending.
