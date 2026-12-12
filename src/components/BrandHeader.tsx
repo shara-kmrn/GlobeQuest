@@ -13,7 +13,12 @@ export function BrandHeader() {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.brand}>
-          <Image source={require('../../assets/globetrail-favicon.png')} style={styles.mark} accessible={false} />
+          <Image
+            source={require('../../assets/globetrail-header.png')}
+            style={styles.mark}
+            resizeMode="contain"
+            accessible={false}
+          />
           <AppText variant="label" style={styles.brandName}>GlobeTrail</AppText>
         </View>
         <IconButton
