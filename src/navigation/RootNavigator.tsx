@@ -41,7 +41,7 @@ export function RootNavigator() {
     return (
       <ScreenContainer contentStyle={styles.center}>
         {statusBar}
-        {!hydrated ? <LoadingState label="Starting GlobeQuest…" /> : initialization === 'failed' ? (
+        {!hydrated ? <LoadingState label="Starting GlobeTrail…" /> : initialization === 'failed' ? (
           <ErrorState title="Could not restore your session"
             message={sessionError ?? 'Try again to continue.'} onRetry={restore} />
         ) : <LoadingState label="Restoring your session…" />}

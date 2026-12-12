@@ -1,4 +1,4 @@
-# GlobeQuest demo video plan
+# GlobeTrail demo video plan
 
 Target length **2:54 (174 seconds)**. Record the actual Expo Go app and narrate the code in your own words. Open the files below in order before recording. Rehearse a cold reopen with Expo Go connected so the persistence step fits the time budget.
 

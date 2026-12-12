@@ -1,4 +1,4 @@
-# GlobeQuest submission checklist
+# GlobeTrail submission checklist
 
 IN3210 Mobile Applications Development, Assignment 2. Deadline supplied in the brief is **13 December 2026 at 11:59 PM**. Confirm the submission portal's time zone and upload instructions.
 

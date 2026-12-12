@@ -133,7 +133,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<HomeStackParam
                 <Feather name="compass" size={iconSize.normal} color={colors.onAccent} accessible={false} />
               </View>
               <AppText variant="label" tone="accent">Hello, {user?.firstName}!</AppText>
-              <AppText variant="display" tone="onSecondary" accessibilityRole="header">Discover Your Next Destination</AppText>
+              <AppText variant="display" tone="onSecondary" accessibilityRole="header">Explore Beyond Borders</AppText>
             </View>
             {logoutError && (
               <AppText tone="error" accessibilityRole="alert" accessibilityLiveRegion="polite">

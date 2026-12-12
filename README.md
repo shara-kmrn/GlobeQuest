@@ -1,6 +1,10 @@
-# GlobeQuest – Discover Your Next Destination
+# GlobeTrail – Explore Beyond Borders
 
-GlobeQuest is a mobile country discovery app for IN3210 Mobile Applications Development, Assignment 2: Build Your Own Discovery App. Browse countries, explore their details, and save destinations to a personal travel wishlist. The assigned domain is **Travel & Countries**, the assigned twist is **Smart Search**, and the selected bonus feature is **Persistent Dark Mode**.
+GlobeTrail is a mobile country discovery app for IN3210 Mobile Applications Development, Assignment 2: Build Your Own Discovery App. Browse countries, explore their details, and save destinations to a personal travel wishlist. The assigned domain is **Travel & Countries**, the assigned twist is **Smart Search**, and the selected bonus feature is **Persistent Dark Mode**.
+
+GlobeTrail uses the teal globe-and-trail artwork for its app icon, in-app header, and web favicon. The Android adaptive icon uses separate colour and monochrome foreground assets. The native splash uses the transparent mark on a navy background. Expo Go can preview the in-app branding. Use a standalone release build to verify the installed icon and native splash on an iPhone. [Expo splash screen documentation](https://docs.expo.dev/versions/v58.0.0/sdk/splash-screen/)
+
+The supplied artwork is archived under `docs/branding` and is available for future design edits. [Original GlobeTrail artwork](docs/branding/globetrail-original.png)
 
 ## Features
 
@@ -40,7 +44,7 @@ Versions below are resolved in [package-lock.json](package-lock.json).
 
 | Technology | Version | Use |
 | --- | --- | --- |
-| Expo / React Native / React | 58.1.2 / 0.88.2 / 19.3.0 | Development runtime and mobile UI |
+| Expo / React Native / React | 58.1.3 / 0.88.2 / 19.3.0 | Development runtime and mobile UI |
 | TypeScript | 6.0.3 | Strict typing for application code and tests |
 | React Navigation | Native 7.5.3, native stack 7.21.2, bottom tabs 7.22.1 | Auth stack, tabs, and country details |
 | Redux Toolkit / RTK Query | 2.16.0 | Auth and favourites state, requests, caching, and persistence listeners |
@@ -154,6 +158,10 @@ Use `npm.cmd run test:watch` while editing or `npm.cmd run test:ci` for a single
 | Shared UI | 3 |
 
 After the password validation correction, verification passed **9 suites and 39 tests**, with **0 failures and 0 skips**. Coverage across `src/` was **40.43% statements, 22.82% branches, 42.98% functions, and 42.13% lines**. TypeScript, ESLint and `git diff --check` passed. The earlier Phase 08 verification also passed all 20 Expo Doctor checks and the iOS JavaScript bundle export. These automated checks do not replace physical-device testing. The Expo Go walkthrough is pending.
+
+During Phase 09, TypeScript, ESLint, `git diff --check`, PNG configuration checks, and the iOS bundle export passed. Two shared UI tests exceeded the default 20-second Jest timeout. A rerun with `npm.cmd test -- --watch=false --runInBand --testTimeout=180000 --coverage` passed all 39 tests across nine suites with no failures or skips. Coverage was 40.49% statements, 22.82% branches, 42.98% functions, and 42.20% lines. Expo Doctor could not complete its remote configuration schema check due to a TLS connection error.
+
+In the Phase 09 follow-up, the standard Jest and coverage commands both passed all 39 tests across nine suites with the original timeout and the same coverage figures. The TLS error did not recur on the network-enabled retry. Expo Doctor passed all 20 checks after updating Expo to 58.1.3. TypeScript and ESLint also passed after the update.
 
 ## Screenshots
 

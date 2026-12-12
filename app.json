@@ -1,29 +1,37 @@
 {
   "expo": {
-    "name": "GlobeQuest",
+    "name": "GlobeTrail",
     "slug": "GlobeQuest",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/globetrail-icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#102D35",
+        "foregroundImage": "./assets/globetrail-adaptive-foreground.png",
+        "monochromeImage": "./assets/globetrail-adaptive-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/globetrail-favicon.png"
     },
     "plugins": [
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/globetrail-mark.png",
+          "imageWidth": 160,
+          "backgroundColor": "#102D35",
+          "resizeMode": "contain"
+        }
+      ]
     ]
   }
 }

@@ -1,6 +1,6 @@
-# GlobeQuest iPhone screenshots
+# GlobeTrail iPhone screenshots
 
-No GlobeQuest screen captures were found in the repository during the audit. The existing images under `assets/` are Expo app and launch assets.
+Actual GlobeTrail screen captures are pending. The images under `assets/` are branding and Expo launch assets.
 
 | File | Capture |
 | --- | --- |
@@ -13,7 +13,7 @@ No GlobeQuest screen captures were found in the repository during the audit. The
 | `smart-search-empty.png` | Search `Japan` with Europe selected (optional) |
 | `dark-mode.png` | Home in Dark Mode (optional) |
 
-1. Run `npx.cmd expo start`, connect the iPhone and PC to the same Wi-Fi, and scan the QR code to open GlobeQuest in Expo Go.
+1. Run `npx.cmd expo start`, connect the iPhone and PC to the same Wi-Fi, and scan the QR code to open GlobeTrail in Expo Go.
 2. Open each screen. On a Face ID iPhone, press the side and volume-up buttons together. On a Home-button model, press Home and the side or top button together. Check each saved capture in Photos.
 3. Connect the unlocked iPhone to Windows with a data-capable USB cable, approve the trust prompt, and use Windows Photos **Import → From a connected device**. Copy the selected PNG files into this directory and rename them to the filenames above. If an imported file has another format, export it as PNG before naming it.
 4. Check readability and remove captures that expose credentials, notifications, or personal information. In the [main README](../../README.md), check off only completed captures and add relative image links after the actual files exist.

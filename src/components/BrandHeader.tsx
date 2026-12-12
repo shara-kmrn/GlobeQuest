@@ -1,13 +1,11 @@
-import Feather from '@expo/vector-icons/Feather';
-import { StyleSheet, View } from 'react-native';
-import { useTheme, useThemeMode } from '../theme/ThemeProvider';
+import { Image, StyleSheet, View } from 'react-native';
+import { useThemeMode } from '../theme/ThemeProvider';
 import { iconSize, spacing } from '../theme/tokens';
 import { AppButton } from './AppButton';
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 
 export function BrandHeader() {
-  const colors = useTheme();
   const { mode, hydrated, saving, error, toggleMode, retry } = useThemeMode();
   const dark = mode === 'dark';
 
@@ -15,8 +13,8 @@ export function BrandHeader() {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.brand}>
-          <Feather name="globe" size={iconSize.normal} color={colors.primary} accessible={false} />
-          <AppText variant="label" style={styles.brandName}>GlobeQuest</AppText>
+          <Image source={require('../../assets/globetrail-favicon.png')} style={styles.mark} accessible={false} />
+          <AppText variant="label" style={styles.brandName}>GlobeTrail</AppText>
         </View>
         <IconButton
           icon={dark ? 'sun' : 'moon'}
@@ -50,4 +48,5 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
   brandName: { flexShrink: 1 },
+  mark: { width: iconSize.large, height: iconSize.large, borderRadius: spacing.xs },
 });

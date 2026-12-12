@@ -40,7 +40,7 @@ export function LoginScreen({ navigation, route }: NativeStackScreenProps<AuthSt
   }
 
   return (
-    <AuthScreen title="Welcome back" description="Discover Your Next Destination">
+    <AuthScreen title="Welcome back" description="Explore Beyond Borders">
       {route.params?.registrationComplete && (
         <AppText tone="successText" accessibilityRole="alert" accessibilityLiveRegion="polite">
           Registration simulation completed. DummyJSON does not save new accounts. Use the demo credentials to sign in.
